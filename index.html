@@ -1,0 +1,1383 @@
+```html
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Әділет &amp; Аяжан — Үйлену тойына шақыру</title>
+  <meta name="description" content="Әділет пен Аяжанның үйлену тойына арналған онлайн шақыру. Сіздерді қуанышымыздың қадірлі қонағы болуға шақырамыз!">
+
+  <!-- Свадебный Favicon (Inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF8F3'/%3E%3Ccircle cx='25' cy='32' r='12' fill='none' stroke='%23C6A66B' stroke-width='2.5'/%3E%3Ccircle cx='39' cy='32' r='12' fill='none' stroke='%231E5646' stroke-width='2.5'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts с поддержкой казахской кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-emerald-dark: #1E5646;
+      --color-emerald: #2E6B56;
+      --color-sage-muted: #5A766B;
+      --color-milk: #FAF8F3;
+      --color-cream: #F4EFE6;
+      --color-powder: #EDE3DF;
+      --color-graphite: #292929;
+      --color-gold: #C6A66B;
+      --color-plum: #6B4C5E;
+      --color-gray-light: #8C8A84;
+
+      --font-serif: 'Cormorant Garamond', 'Lora', Georgia, serif;
+      --font-italic: 'Lora', 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #EFECE6;
+      color: var(--color-graphite);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .paper-texture {
+      background-color: var(--color-milk);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(244, 239, 230, 0.85) 0%, transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(237, 227, 223, 0.55) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.032'/%3E%3C/svg%3E");
+    }
+
+    .invitation-wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      box-shadow: 0 12px 48px rgba(30, 86, 70, 0.08);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 24px 12px;
+      }
+      .invitation-wrapper {
+        border-radius: 28px;
+        border: 1px solid rgba(198, 166, 107, 0.25);
+      }
+    }
+
+    .section-block {
+      padding: 46px 24px;
+      position: relative;
+      text-align: center;
+    }
+
+    @media (max-width: 360px) {
+      .section-block {
+        padding: 38px 18px;
+      }
+    }
+
+    .floral-ornament {
+      width: 120px;
+      height: 28px;
+      margin: 0 auto 22px;
+      display: block;
+      color: var(--color-gold);
+      opacity: 0.85;
+    }
+
+    .floral-ornament-bottom {
+      margin: 26px auto 0;
+      transform: rotate(180deg);
+    }
+
+    .thin-divider {
+      width: 78%;
+      max-width: 280px;
+      height: 1px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+      border: none;
+    }
+
+    .welcome-section {
+      padding-top: 52px;
+      padding-bottom: 36px;
+    }
+
+    .welcome-heading {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.22rem, 5.1vw, 1.52rem);
+      line-height: 1.42;
+      letter-spacing: 0.04em;
+      color: var(--color-emerald-dark);
+      text-transform: uppercase;
+      margin-bottom: 26px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .welcome-text {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.06rem, 4.3vw, 1.2rem);
+      line-height: 1.75;
+      color: var(--color-graphite);
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .couple-highlight {
+      color: var(--color-emerald-dark);
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .date-hosts-section {
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .date-box {
+      padding: 24px 12px;
+    }
+
+    .wedding-date-display {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 7.6vw, 2.4rem);
+      line-height: 1.2;
+      color: var(--color-emerald-dark);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .wedding-time-display {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 5vw, 1.48rem);
+      color: var(--color-emerald);
+      letter-spacing: 0.03em;
+    }
+
+    .hosts-block {
+      margin-top: 28px;
+    }
+
+    .hosts-diamond {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: var(--color-gold);
+      transform: rotate(45deg);
+      margin-bottom: 12px;
+    }
+
+    .hosts-text {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.22rem, 4.8vw, 1.4rem);
+      color: var(--color-emerald-dark);
+      letter-spacing: 0.015em;
+    }
+
+    .monogram-section {
+      position: relative;
+      width: 100%;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 24px;
+      overflow: hidden;
+      background-color: #DCD4C8;
+    }
+
+    .section-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .monogram-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(24, 38, 33, 0.34) 0%,
+        rgba(30, 42, 37, 0.42) 50%,
+        rgba(24, 38, 33, 0.38) 100%
+      );
+      z-index: 1;
+    }
+
+    .monogram-card {
+      position: relative;
+      z-index: 2;
+      width: 76%;
+      max-width: 276px;
+      aspect-ratio: 1 / 1.06;
+      background-color: rgba(250, 248, 243, 0.96);
+      backdrop-filter: blur(4px);
+      border-radius: 6px;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+    }
+
+    .monogram-card::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(198, 166, 107, 0.55);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .monogram-initials-svg {
+      width: 112px;
+      height: 86px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .monogram-names {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 5vw, 1.48rem);
+      color: var(--color-emerald-dark);
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .monogram-amp {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--color-gold);
+      margin: 1px 0;
+    }
+
+    .countdown-section {
+      position: relative;
+      width: 100%;
+      padding: 58px 20px;
+      color: #FFFFFF;
+      overflow: hidden;
+      background-color: #36453E;
+    }
+
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(22, 42, 35, 0.56) 0%,
+        rgba(25, 48, 40, 0.64) 50%,
+        rgba(20, 38, 32, 0.62) 100%
+      );
+      z-index: 1;
+    }
+
+    .countdown-content {
+      position: relative;
+      z-index: 2;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .countdown-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.22rem, 4.9vw, 1.46rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .countdown-item {
+      position: relative;
+      padding: 4px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .countdown-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 14%;
+      height: 72%;
+      width: 1px;
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .countdown-number {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2rem, 8.2vw, 2.65rem);
+      line-height: 1.05;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .countdown-label {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(0.72rem, 2.9vw, 0.84rem);
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .countdown-finished-msg {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.45rem, 6vw, 1.85rem);
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      padding: 16px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: var(--radius-md);
+      background: rgba(30, 86, 70, 0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .calendar-section {
+      padding-top: 48px;
+      padding-bottom: 44px;
+    }
+
+    .calendar-month-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.38rem, 5.5vw, 1.65rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-plum);
+      margin-bottom: 24px;
+    }
+
+    .calendar-container {
+      max-width: 356px;
+      margin: 0 auto;
+      padding: 22px 14px;
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(198, 166, 107, 0.25);
+      border-radius: var(--radius-lg);
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(107, 76, 94, 0.14);
+    }
+
+    .weekday-cell {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      color: var(--color-plum);
+      text-align: center;
+    }
+
+    .calendar-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      row-gap: 8px;
+      column-gap: 2px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .calendar-day {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--color-graphite);
+      user-select: none;
+    }
+
+    .calendar-day.empty {
+      pointer-events: none;
+    }
+
+    .calendar-day.wedding-day {
+      font-weight: 700;
+      color: var(--color-emerald-dark);
+      font-size: 1.2rem;
+    }
+
+    .hand-drawn-circle {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .hand-drawn-circle path {
+      fill: none;
+      stroke: var(--color-gold);
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.35, 0, 0.25, 1) 0.25s;
+    }
+
+    .is-visible .hand-drawn-circle path {
+      stroke-dashoffset: 0;
+    }
+
+    .location-section {
+      padding-top: 32px;
+      padding-bottom: 46px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 14px;
+    }
+
+    .restaurant-frame {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      max-width: 340px;
+      padding: 18px 24px;
+      border: 1.2px solid var(--color-emerald-dark);
+      border-radius: 4px;
+      margin-bottom: 16px;
+      background-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .restaurant-frame::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 0.8px solid rgba(198, 166, 107, 0.65);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .restaurant-name {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 6vw, 1.85rem);
+      color: var(--color-emerald-dark);
+      letter-spacing: 0.03em;
+    }
+
+    .restaurant-address {
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--color-graphite);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .map-wrapper {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 230px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(30, 86, 70, 0.2);
+      background-color: #EAE6DC;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(30, 86, 70, 0.06);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .map-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-fallback-card {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(30, 86, 70, 0.08) 0%, transparent 55%),
+        linear-gradient(rgba(250, 248, 243, 0.88), rgba(244, 239, 230, 0.94)),
+        repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(30, 86, 70, 0.07) 24px),
+        repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(30, 86, 70, 0.07) 24px);
+    }
+
+    .map-fallback-hint {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--color-emerald-dark);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 86, 70, 0.2);
+    }
+
+    .map-pin-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--color-emerald-dark);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(30, 86, 70, 0.25);
+    }
+
+    .map-fallback-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--color-emerald-dark);
+    }
+
+    .map-fallback-sub {
+      font-size: 0.82rem;
+      color: var(--color-gray-light);
+      margin-top: 2px;
+    }
+
+    .location-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 350px) {
+      .location-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      min-height: 46px;
+    }
+
+    .btn-map-primary {
+      background-color: var(--color-emerald-dark);
+      color: #FFFFFF;
+      border: 1px solid var(--color-emerald-dark);
+    }
+
+    .btn-map-secondary {
+      background-color: transparent;
+      color: var(--color-emerald-dark);
+      border: 1px solid var(--color-emerald-dark);
+    }
+
+    @media (hover: hover) {
+      .btn-map-primary:hover {
+        background-color: var(--color-emerald);
+        transform: translateY(-2px);
+      }
+      .btn-map-secondary:hover {
+        background-color: rgba(30, 86, 70, 0.07);
+        transform: translateY(-2px);
+      }
+    }
+
+    .btn-map:active {
+      transform: scale(0.97);
+    }
+
+    .rsvp-section {
+      padding-top: 44px;
+      padding-bottom: 44px;
+      background-color: rgba(244, 239, 230, 0.65);
+      border-top: 1px solid rgba(198, 166, 107, 0.22);
+      border-bottom: 1px solid rgba(198, 166, 107, 0.22);
+    }
+
+    .rsvp-heading {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.42rem, 5.6vw, 1.72rem);
+      line-height: 1.32;
+      color: var(--color-emerald-dark);
+      margin-bottom: 10px;
+    }
+
+    .rsvp-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--color-graphite);
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    .rsvp-form {
+      max-width: 380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      padding: 15px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      color: var(--color-graphite);
+      background-color: #FFFFFF;
+      border: 1.2px solid rgba(90, 118, 107, 0.45);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .rsvp-input::placeholder {
+      color: #8E9692;
+    }
+
+    .rsvp-input:focus {
+      border-color: var(--color-emerald-dark);
+      box-shadow: 0 0 0 3px rgba(30, 86, 70, 0.1);
+    }
+
+    .rsvp-input.input-error {
+      border-color: #B84A4A;
+      box-shadow: 0 0 0 3px rgba(184, 74, 74, 0.12);
+    }
+
+    .rsvp-error-text {
+      font-size: 0.84rem;
+      color: #B84A4A;
+      text-align: left;
+      padding-left: 4px;
+      min-height: 20px;
+      display: none;
+    }
+
+    .rsvp-error-text.visible {
+      display: block;
+    }
+
+    .btn-rsvp-submit {
+      width: 100%;
+      padding: 15px 24px;
+      background-color: var(--color-sage-muted);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 6px 18px rgba(46, 107, 86, 0.16);
+    }
+
+    @media (hover: hover) {
+      .btn-rsvp-submit:hover {
+        background-color: var(--color-emerald-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(30, 86, 70, 0.22);
+      }
+    }
+
+    .btn-rsvp-submit:active {
+      transform: scale(0.98);
+    }
+
+    .contacts-section {
+      padding-top: 40px;
+      padding-bottom: 52px;
+    }
+
+    .contacts-phone-text {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.12rem, 4.4vw, 1.28rem);
+      color: var(--color-emerald-dark);
+      margin-bottom: 20px;
+    }
+
+    .contacts-phone-link {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(30, 86, 70, 0.4);
+      padding-bottom: 1px;
+    }
+
+    .social-buttons-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      min-height: 50px;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #1DA851 100%);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.24);
+    }
+
+    .btn-instagram {
+      background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);
+      box-shadow: 0 6px 18px rgba(221, 42, 123, 0.24);
+    }
+
+    @media (hover: hover) {
+      .btn-social:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+    }
+
+    .btn-social:active {
+      transform: scale(0.97);
+    }
+
+    .social-icon {
+      width: 20px;
+      height: 20px;
+      fill: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .footer-sign {
+      margin-top: 34px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--color-gray-light);
+    }
+
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .monogram-card {
+      opacity: 0;
+      transform: scale(0.94) translateY(14px);
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+                  transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .is-visible .monogram-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal-block,
+      .monogram-card,
+      .hand-drawn-circle path,
+      .btn-map,
+      .btn-rsvp-submit,
+      .btn-social {
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invitation-wrapper paper-texture">
+
+    <section class="section-block welcome-section reveal-block is-visible" aria-labelledby="welcome-title">
+      <svg class="floral-ornament" viewBox="0 0 140 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 18C34 18 48 18 62 18" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+        <path d="M78 18C92 18 106 18 130 18" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+        <path d="M70 6C72.5 11.5 72.5 14.5 70 18C67.5 14.5 67.5 11.5 70 6Z" stroke="currentColor" stroke-width="1"/>
+        <path d="M70 18C65 13 59 12 55 14.5C59 17 65 18 70 18Z" stroke="currentColor" stroke-width="0.95"/>
+        <path d="M70 18C75 13 81 12 85 14.5C81 17 75 18 70 18Z" stroke="currentColor" stroke-width="0.95"/>
+        <circle cx="70" cy="23" r="1.5" fill="currentColor"/>
+      </svg>
+
+      <h1 id="welcome-title" class="welcome-heading">
+        ҚҰРМЕТТІ АҒАЙЫН-ТУЫС, НАҒАШЫ-БАУЫРЛАР, ҚҰДА-ЖЕКЖАТ, ЖИЕН-БӨЛЕЛЕР, ҚҰРБЫ-ҚҰРДАСТАР, ӘРІПТЕСТЕР МЕН КӨРШІЛЕР&nbsp;!!!
+      </h1>
+
+      <p class="welcome-text">
+        Сіз (дер)ді ұлым <span class="couple-highlight">Әділет</span> пен келінім <span class="couple-highlight">Аяжан</span> үйлену тойына арналған салтанатты ақ дастарханның қадірлі қонағы болуға шақырамыз!
+      </p>
+
+      <svg class="floral-ornament floral-ornament-bottom" viewBox="0 0 140 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M22 18C42 18 52 18 62 18" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+        <path d="M78 18C88 18 98 18 118 18" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+        <circle cx="70" cy="18" r="2.2" stroke="currentColor" stroke-width="0.9"/>
+      </svg>
+    </section>
+
+    <section class="section-block date-hosts-section reveal-block" aria-label="Той уақыты мен той иелері">
+      <hr class="thin-divider">
+
+      <div class="date-box">
+        <p id="wedding-date-text" class="wedding-date-display">03 ақпан, 2027</p>
+        <p id="wedding-time-text" class="wedding-time-display">сағат 18:00</p>
+      </div>
+
+      <hr class="thin-divider">
+
+      <div class="hosts-block">
+        <span class="hosts-diamond" aria-hidden="true"></span>
+        <p class="hosts-text">Той иелері: Арман мен Әсел</p>
+      </div>
+    </section>
+
+    <section class="monogram-section reveal-block" aria-label="Жас жұбайлар монограммасы">
+      <img
+        class="section-bg-photo"
+        src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1080&q=85"
+        alt="Әділет пен Аяжанның неке жүзіктері"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x900/EDE3DF/1E5646?text=%D3%98+%26+%D0%90';"
+      >
+      <div class="monogram-overlay" aria-hidden="true"></div>
+
+      <div class="monogram-card">
+        <svg class="monogram-initials-svg" viewBox="0 0 130 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ә және А монограммасы">
+          <circle cx="65" cy="48" r="41" stroke="#C6A66B" stroke-width="0.85" stroke-opacity="0.7"/>
+          <text x="48" y="61" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="48" font-weight="500" fill="#1E5646">Ә</text>
+          <text x="82" y="65" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="48" font-weight="500" fill="#C6A66B">А</text>
+        </svg>
+
+        <div class="monogram-names">
+          <span>Әділет</span>
+          <span class="monogram-amp">&amp;</span>
+          <span>Аяжан</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown-section reveal-block" aria-labelledby="countdown-heading">
+      <img
+        class="section-bg-photo"
+        src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1080&q=85"
+        alt="Салтанатты үйлену той букеті"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x600/2E6B56/FAF8F3?text=%D0%A2%D0%BE%D0%B9+%D1%81%D0%B0%D0%BB%D1%82%D0%B0%D0%BD%D0%B0%D1%82%D1%8B';"
+      >
+      <div class="countdown-overlay" aria-hidden="true"></div>
+
+      <div class="countdown-content">
+        <h2 id="countdown-heading" class="countdown-title">ТОЙ САЛТАНАТЫНА ДЕЙІН</h2>
+
+        <div id="countdown-timer" class="countdown-grid" role="timer" aria-live="polite">
+          <div class="countdown-item">
+            <span id="cd-days" class="countdown-number">00</span>
+            <span class="countdown-label">Күн</span>
+          </div>
+          <div class="countdown-item">
+            <span id="cd-hours" class="countdown-number">00</span>
+            <span class="countdown-label">Сағат</span>
+          </div>
+          <div class="countdown-item">
+            <span id="cd-minutes" class="countdown-number">00</span>
+            <span class="countdown-label">Минут</span>
+          </div>
+          <div class="countdown-item">
+            <span id="cd-seconds" class="countdown-number">00</span>
+            <span class="countdown-label">Секунд</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block calendar-section reveal-block" aria-labelledby="calendar-heading">
+      <h2 id="calendar-heading" class="calendar-month-title">АҚПАН 2027</h2>
+
+      <div class="calendar-container">
+        <div class="calendar-weekdays" aria-hidden="true">
+          <div class="weekday-cell" title="Дүйсенбі">ДС</div>
+          <div class="weekday-cell" title="Сейсенбі">СС</div>
+          <div class="weekday-cell" title="Сәрсенбі">СР</div>
+          <div class="weekday-cell" title="Бейсенбі">БС</div>
+          <div class="weekday-cell" title="Жұма">ЖМ</div>
+          <div class="weekday-cell" title="Сенбі">СБ</div>
+          <div class="weekday-cell" title="Жексенбі">ЖС</div>
+        </div>
+
+        <div id="calendar-days-grid" class="calendar-days-grid"></div>
+      </div>
+    </section>
+
+    <section class="section-block location-section reveal-block" aria-labelledby="location-heading">
+      <p id="location-heading" class="section-eyebrow">МЕКЕНЖАЙЫМЫЗ</p>
+
+      <div class="restaurant-frame">
+        <h2 id="restaurant-name-display" class="restaurant-name">Алтын ғасыр</h2>
+      </div>
+
+      <p class="restaurant-address">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E5646" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span id="restaurant-address-display">Проспект Санкибай батыра, 88</span>
+      </p>
+
+      <a
+        id="map-card-link"
+        href="https://2gis.kz/aktobe/geo/70030076156910964/57.180600,50.268945"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="map-wrapper"
+        aria-label="2GIS картасын ашу — Алтын ғасыр мейрамханасы">
+        <div class="map-fallback-card">
+          <div class="map-pin-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <p class="map-fallback-title">2GIS • Ақтөбе</p>
+          <p class="map-fallback-sub">Санкибай батыра даңғылы, 88</p>
+          <span class="map-fallback-hint">Картаны ашу үшін басыңыз ↗</span>
+        </div>
+
+        <iframe
+          id="gis-map-iframe"
+          class="map-iframe"
+          src="https://widgets.2gis.com/widget?type=firmsonmap&options=%7B%22pos%22%3A%7B%22lat%22%3A50.268945%2C%22lon%22%3A57.180600%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22aktobe%22%7D%2C%22org%22%3A%2270030076156910964%22%7D"
+          title="2GIS карта — Алтын ғасыр мейрамханасы"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </a>
+
+      <div class="location-actions">
+        <a
+          id="open-map-btn"
+          href="https://2gis.kz/aktobe/geo/70030076156910964/57.180600,50.268945"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-map btn-map-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+          </svg>
+          <span>КАРТАНЫ АШУ</span>
+        </a>
+
+        <a
+          id="route-map-btn"
+          href="https://2gis.kz/aktobe/directions/points/%7C57.180600%2C50.268945%3B70030076156910964"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-map btn-map-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          <span>МАРШРУТ ҚҰРУ</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-block rsvp-section reveal-block" aria-labelledby="rsvp-heading">
+      <h2 id="rsvp-heading" class="rsvp-heading">Қуанышымыздың қадірлі қонағы болыңыздар!</h2>
+      <p class="rsvp-subtitle">Тойға қатысуларыңызды растауларыңызды сұраймыз!</p>
+
+      <form id="rsvp-form" class="rsvp-form" novalidate>
+        <label for="guest-names-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">Қонақтарымыздың есімдері</label>
+        <input
+          type="text"
+          id="guest-names-input"
+          class="rsvp-input"
+          placeholder="Қонақтарымыздың есімдері"
+          autocomplete="name"
+          required
+        >
+        <p id="rsvp-error-msg" class="rsvp-error-text" role="alert">Қонақтардың есімдерін енгізіңіз!</p>
+
+        <button type="submit" class="btn-rsvp-submit">Жіберу</button>
+      </form>
+    </section>
+
+    <footer class="section-block contacts-section reveal-block">
+      <p class="contacts-phone-text">
+        Той иесімен хабарласу:
+        <a href="tel:+77089122755" class="contacts-phone-link">8 708 912 27 55</a>
+      </p>
+
+      <div class="social-buttons-row">
+        <a
+          id="whatsapp-contact-btn"
+          href="https://wa.me/87089122755"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-social btn-whatsapp"
+          aria-label="WhatsApp арқылы жазу">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.904 9.904 0 0 0 12.031 2zm5.823 14.273c-.246.693-1.428 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.68-.622-2.957-1.276-4.888-4.254-5.035-4.45-.148-.197-1.203-1.6-1.203-3.053 0-1.453.761-2.167 1.031-2.463.271-.295.591-.369.788-.369.197 0 .394.002.566.01.182.009.426-.069.666.508.246.591.837 2.044.911 2.192.074.148.123.32.025.517-.099.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.604.172.295.765 1.262 1.643 2.044 1.129 1.007 2.081 1.319 2.376 1.467.295.148.468.123.64-.074.172-.197.739-.862.936-1.157.197-.295.394-.246.665-.148.271.099 1.724.813 2.019.961.295.148.492.222.566.345.074.123.074.714-.172 1.407z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a
+          id="instagram-contact-btn"
+          href="https://www.instagram.com/USERNAME/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-social btn-instagram"
+          aria-label="Instagram парақшасына өту">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+
+      <p class="footer-sign">Әділет &amp; Аяжан • Махаббатпен күтеміз</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const weddingDateDisplayText = "03 ақпан, 2027";
+    const weddingTimeDisplayText = "сағат 18:00";
+    const weddingDateTime = "2027-02-03T18:00:00+05:00";
+
+    const calendarConfig = {
+      year: 2027,
+      monthIndex: 1,
+      monthTitleKazakh: "АҚПАН 2027",
+      highlightedDay: 3
+    };
+
+    const restaurantName = "Алтын ғасыр";
+    const restaurantAddress = "Проспект Санкибай батыра, 88";
+    const twoGisPlaceUrl = "https://2gis.kz/aktobe/geo/70030076156910964/57.180600,50.268945";
+    const twoGisRouteUrl = "https://2gis.kz/aktobe/directions/points/%7C57.180600%2C50.268945%3B70030076156910964";
+
+    const whatsappPhoneNumber = "87089122755";
+    const instagramUrl = "https://www.instagram.com/USERNAME/";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const dateEl = document.getElementById("wedding-date-text");
+        const timeEl = document.getElementById("wedding-time-text");
+        const restNameEl = document.getElementById("restaurant-name-display");
+        const restAddrEl = document.getElementById("restaurant-address-display");
+        const mapCardLink = document.getElementById("map-card-link");
+        const gisIframe = document.getElementById("gis-map-iframe");
+        const openMapBtn = document.getElementById("open-map-btn");
+        const routeMapBtn = document.getElementById("route-map-btn");
+        const waContactBtn = document.getElementById("whatsapp-contact-btn");
+        const igContactBtn = document.getElementById("instagram-contact-btn");
+
+        if (dateEl) dateEl.textContent = weddingDateDisplayText;
+        if (timeEl) timeEl.textContent = weddingTimeDisplayText;
+        if (restNameEl) restNameEl.textContent = restaurantName;
+        if (restAddrEl) restAddrEl.textContent = restaurantAddress;
+        if (mapCardLink) mapCardLink.href = twoGisPlaceUrl;
+        if (openMapBtn) openMapBtn.href = twoGisPlaceUrl;
+        if (routeMapBtn) routeMapBtn.href = twoGisRouteUrl;
+        if (waContactBtn) waContactBtn.href = `https://wa.me/${whatsappPhoneNumber}`;
+        if (igContactBtn) igContactBtn.href = instagramUrl;
+
+        if (gisIframe) {
+          gisIframe.addEventListener("error", () => {
+            gisIframe.style.display = "none";
+          });
+        }
+
+        function openExternalSafe(url) {
+          const win = window.open(url, "_blank", "noopener,noreferrer");
+          if (!win && window.top) {
+            try {
+              window.top.location.href = url;
+            } catch (e) {
+              window.location.href = url;
+            }
+          }
+        }
+
+        [mapCardLink, openMapBtn, routeMapBtn, waContactBtn, igContactBtn].forEach((linkEl) => {
+          if (!linkEl) return;
+          linkEl.addEventListener("click", (e) => {
+            e.preventDefault();
+            openExternalSafe(linkEl.href);
+          });
+        });
+
+        initCountdownTimer();
+        renderWeddingCalendar();
+        initRsvpForm();
+        initScrollAnimations();
+      } catch (err) {
+        console.error("Ошибка инициализации приглашения:", err);
+      }
+    });
+
+    function initCountdownTimer() {
+      const timerContainer = document.getElementById("countdown-timer");
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minutesEl = document.getElementById("cd-minutes");
+      const secondsEl = document.getElementById("cd-seconds");
+
+      if (!timerContainer || !daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+      const targetTimestamp = new Date(weddingDateTime).getTime();
+
+      function padZero(num) {
+        return String(Math.max(0, num)).padStart(2, "0");
+      }
+
+      let intervalId = null;
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = targetTimestamp - now;
+
+        if (isNaN(targetTimestamp) || diff <= 0) {
+          timerContainer.className = "";
+          timerContainer.innerHTML = `<div class="countdown-finished-msg">БҮГІН — ТОЙ КҮНІ!</div>`;
+          if (intervalId) clearInterval(intervalId);
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = padZero(days);
+        hoursEl.textContent = padZero(hours);
+        minutesEl.textContent = padZero(minutes);
+        secondsEl.textContent = padZero(seconds);
+      }
+
+      updateTimer();
+      intervalId = setInterval(updateTimer, 1000);
+    }
+
+    function renderWeddingCalendar() {
+      const titleEl = document.getElementById("calendar-heading");
+      const gridEl = document.getElementById("calendar-days-grid");
+
+      if (!gridEl) return;
+      if (titleEl) titleEl.textContent = calendarConfig.monthTitleKazakh;
+
+      const { year, monthIndex, highlightedDay } = calendarConfig;
+      const firstDayRaw = new Date(year, monthIndex, 1).getDay();
+      const startOffset = (firstDayRaw + 6) % 7;
+      const totalDaysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+      gridEl.innerHTML = "";
+
+      for (let i = 0; i < startOffset; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "calendar-day empty";
+        emptyCell.setAttribute("aria-hidden", "true");
+        gridEl.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= totalDaysInMonth; day++) {
+        const dayCell = document.createElement("div");
+        dayCell.className = "calendar-day";
+
+        if (day === highlightedDay) {
+          dayCell.classList.add("wedding-day");
+          dayCell.setAttribute("aria-label", `${day} ақпан — Той күні`);
+          dayCell.innerHTML = `
+            <span>${day}</span>
+            <svg class="hand-drawn-circle" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24,4 C36,3.5 45,12 44.5,24 C44,36 34.5,44.5 23,44 C11.5,43.5 3.5,34 4.2,22.5 C4.9,11 14.5,4.8 26.5,5.5" />
+            </svg>
+          `;
+        } else {
+          dayCell.textContent = String(day);
+        }
+
+        gridEl.appendChild(dayCell);
+      }
+    }
+
+    function initRsvpForm() {
+      const form = document.getElementById("rsvp-form");
+      const input = document.getElementById("guest-names-input");
+      const errorMsg = document.getElementById("rsvp-error-msg");
+
+      if (!form || !input || !errorMsg) return;
+
+      input.addEventListener("input", () => {
+        if (input.value.trim().length > 0) {
+          input.classList.remove("input-error");
+          errorMsg.classList.remove("visible");
+        }
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const guestNames = input.value.trim();
+
+        if (!guestNames) {
+          input.classList.add("input-error");
+          errorMsg.classList.add("visible");
+          input.focus();
+          return;
+        }
+
+        input.classList.remove("input-error");
+        errorMsg.classList.remove("visible");
+
+        const messageText = `Сәлеметсіз бе! Тойға қатысуымызды растаймыз. Қонақтардың есімдері: ${guestNames}.`;
+        const encodedMessage = encodeURIComponent(messageText);
+        const whatsappUrl = `https://wa.me/${whatsappPhoneNumber}?text=${encodedMessage}`;
+
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    function initScrollAnimations() {
+      const blocks = document.querySelectorAll(".reveal-block");
+
+      if (!("IntersectionObserver" in window)) {
+        blocks.forEach((block) => block.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.14,
+          rootMargin: "0px 0px -30px 0px"
+        }
+      );
+
+      blocks.forEach((block) => observer.observe(block));
+    }
+  </script>
+</body>
+</html>
+```
